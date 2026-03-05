@@ -1,0 +1,36 @@
+# run once
+# docker build -t ollama-debian .
+
+# start service
+docker run -d -p 11434:11434 ollama-debian
+
+
+apt-get update && apt-get install -y procps net-tools curl
+
+
+# pull typhoon ocr 3B
+ollama pull scb10x/typhoon-ocr-3b
+
+
+ollama list
+
+
+test
+
+curl http://localhost:11434/api/generate -d '{
+  "model": "llama2",
+  "prompt": "Hello, how are you?"
+}'
+
+
+# curl http://localhost:11434/api/generate -d '{
+#   "model": "scb10x/typhoon-ocr-3b",
+#   "prompt": "Your OCR test input here"
+# }'
+
+
+# curl http://localhost:11434/api/generate -d '{ "model": "scb10x/typhoon-ocr-3b", "prompt": "Your OCR test input here" }'
+
+
+# typhoon-ocr-3b", "prompt": "Your OCR test input here" }'
+# {"error":"model requires more system memory (9.1 GiB) than is available (8.4 GiB)"}%  
